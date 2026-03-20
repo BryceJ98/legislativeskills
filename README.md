@@ -66,20 +66,26 @@ See each skill's **Related Skills** section for the full cross-reference map.
 
 ### Claude Code (Recommended)
 
-Install directly into Claude Code using the built-in skill installer:
+**User-level install** — skills available in every Claude Code session:
 
 ```bash
-# Install all skills (user-level — available in every project)
-claude skills install BryceJ98/legislativeskills
+# Mac/Linux
+git clone https://github.com/BryceJ98/legislativeskills.git ~/.claude/skills/legislativeskills
 
-# Install specific skills only
-claude skills install BryceJ98/legislativeskills --skill search-bills track-topic explain-bill
+# Windows (PowerShell)
+git clone https://github.com/BryceJ98/legislativeskills.git "$env:USERPROFILE\.claude\skills\legislativeskills"
 
-# List available skills before installing
-claude skills install BryceJ98/legislativeskills --list
+# Windows (cmd)
+git clone https://github.com/BryceJ98/legislativeskills.git "%USERPROFILE%\.claude\skills\legislativeskills"
 ```
 
-Skills are saved to `~/.claude/skills/` and are immediately available in any Claude Code session. Once installed, invoke them directly:
+**Project-scoped install** — skills only available in the current repo (commit to version control so your whole team gets them):
+
+```bash
+git clone https://github.com/BryceJ98/legislativeskills.git .claude/skills/legislativeskills
+```
+
+Once installed, restart Claude Code and invoke skills directly:
 
 ```
 /search-bills minimum wage TX
@@ -90,13 +96,15 @@ Skills are saved to `~/.claude/skills/` and are immediately available in any Cla
 
 Or just describe what you want in plain English — Claude Code will pick the right skill automatically.
 
-**Project-scoped install** (skills only available in the current repo):
+**Keep skills up to date:**
 
 ```bash
-claude skills install BryceJ98/legislativeskills --scope project
-```
+# Mac/Linux
+cd ~/.claude/skills/legislativeskills && git pull
 
-Skills are saved to `.claude/skills/` inside your project and can be committed to version control so your whole team gets them.
+# Windows (PowerShell)
+cd "$env:USERPROFILE\.claude\skills\legislativeskills"; git pull
+```
 
 ---
 
