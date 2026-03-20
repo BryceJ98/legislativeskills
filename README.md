@@ -64,7 +64,45 @@ See each skill's **Related Skills** section for the full cross-reference map.
 
 ## Installation
 
-### Option 1: CLI Install (Recommended)
+### Claude Code (Recommended)
+
+Install directly into Claude Code using the built-in skill installer:
+
+```bash
+# Install all skills (user-level — available in every project)
+claude skills install BryceJ98/legislativeskills
+
+# Install specific skills only
+claude skills install BryceJ98/legislativeskills --skill search-bills track-topic explain-bill
+
+# List available skills before installing
+claude skills install BryceJ98/legislativeskills --list
+```
+
+Skills are saved to `~/.claude/skills/` and are immediately available in any Claude Code session. Once installed, invoke them directly:
+
+```
+/search-bills minimum wage TX
+/explain-bill KS SB84
+/track-topic healthcare
+/nominations federal judge
+```
+
+Or just describe what you want in plain English — Claude Code will pick the right skill automatically.
+
+**Project-scoped install** (skills only available in the current repo):
+
+```bash
+claude skills install BryceJ98/legislativeskills --scope project
+```
+
+Skills are saved to `.claude/skills/` inside your project and can be committed to version control so your whole team gets them.
+
+---
+
+### Other Agents
+
+#### Option 1: npx (any agent supporting the Agent Skills spec)
 
 ```bash
 # Install all skills
@@ -77,14 +115,14 @@ npx skills add BryceJ98/legislativeskills --skill search-bills track-topic expla
 npx skills add BryceJ98/legislativeskills --list
 ```
 
-### Option 2: Clone and Copy
+#### Option 2: Clone and Copy
 
 ```bash
 git clone https://github.com/BryceJ98/legislativeskills.git
 cp -r legislativeskills/skills/* .agents/skills/
 ```
 
-### Option 3: Git Submodule
+#### Option 3: Git Submodule
 
 ```bash
 git submodule add https://github.com/BryceJ98/legislativeskills.git .agents/legislativeskills
@@ -92,7 +130,7 @@ git submodule add https://github.com/BryceJ98/legislativeskills.git .agents/legi
 
 Then reference skills from `.agents/legislativeskills/skills/`.
 
-### Option 4: Fork and Customize
+#### Option 4: Fork and Customize
 
 1. Fork this repository
 2. Customize skills for your specific jurisdiction or policy area
